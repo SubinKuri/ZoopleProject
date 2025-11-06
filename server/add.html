@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Add Car</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { width: 50%; margin: auto; padding: 20px; }
+        .field-group { margin-bottom: 10px; }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Add Car Details</h2>
+        <form id="carForm">
+            <input type="text" id="model" placeholder="Car Model" required><br>
+            <input type="text" id="url" placeholder="Image URL" required><br>
+
+            <h3>Variants</h3>
+            <div id="variantsContainer"></div>
+            <button type="button" onclick="addVariant()">Add Variant</button>
+
+            <h3>Fuel Types</h3>
+            <div id="fuelTypesContainer"></div>
+            <button type="button" onclick="addFuelType()">Add Fuel Type</button>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        function addVariant() {
+            let div = document.createElement("div");
+            div.innerHTML = `<input type="text" placeholder="Variant Name" class="variantName">
+                             <input type="number" placeholder="Price" class="variantPrice"> 
+                             <button type="button" onclick="this.parentElement.remove()">X</button>`;
+            document.getElementById("variantsContainer").appendChild(div);
+        }
+
+        function addFuelType() {
+            let div = document.createElement("div");
+            div.innerHTML = `<input type="text" placeholder="Fuel Type" class="fuelType">
+                             <input type="number" placeholder="Price" class="fuelPrice"> 
+                             <button type="button" onclick="this.parentElement.remove()">X</button>`;
+            document.getElementById("fuelTypesContainer").appendChild(div);
+        }
+
+        document.getElementById("carForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            let model = document.getElementById("model").value.trim();
+            let url = document.getElementById("url").value.trim();
+            let variants = [];
+            let fuelTypes = [];
+
+            document.querySelectorAll(".variantName").forEach((v, i) => {
+                let name = v.value.trim();
+                let price = document.querySelectorAll(".variantPrice")[i].value;
+                if (name && price) variants.push({ name, price: parseInt(price) });
+            });
+
+            document.querySelectorAll(".fuelType").forEach((f, i) => {
+                let type = f.value.trim();
+                let price = document.querySelectorAll(".fuelPrice")[i].value;
+                if (type && price) fuelTypes.push({ type, price: parseInt(price) });
+            });
+
+            let carData = { model, url, variants, fuelTypes };
+
+            let response = await fetch("http://localhost:5000/cartest/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(carData)
+            });
+
+            let result = await response.json();
+            alert(result.message);
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

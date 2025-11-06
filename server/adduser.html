@@ -1,0 +1,509 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Alert Box Contact Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> -->
+
+<!-- <div class="form-container">
+        <h2>✨ Connect With Us ✨</h2>
+        <form id="dataForm">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" required>
+                    <span class="toggle-password" onclick="togglePassword('password', this)">🙈</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cpassword">Confirm Password</label>
+                <div class="password-container">
+                    <input type="password" id="cpassword" name="cpassword" required>
+                    <span class="toggle-password" onclick="togglePassword('cpassword', this)">🙈</span>
+                </div>
+            </div>
+
+            <button class="btn" onclick="flyAway(this)" type="submit">Submit</button>
+        </form>
+    </div>
+
+    Custom Alert Box
+
+    <!-- <div id="customAlert" class="custom-alert">
+        <span id="alertMessage">This is an alert!</span>
+        <span class="close-btn" onclick="hideAlert()">&times;</span>
+    </div>  -->
+
+<!-- <script>
+         function validateEmail() {
+            const email = document.getElementById("email");
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (emailPattern.test(email.value)) {
+                email.classList.add("valid");
+                email.classList.remove("invalid");
+            } else {
+                email.classList.add("invalid");
+                email.classList.remove("valid");
+            }
+        }
+
+        function validatePassword() {
+            const password = document.getElementById("password");
+            const cpassword = document.getElementById("cpassword");
+
+            if (password.value && password.value === cpassword.value) {
+                password.classList.add("valid");
+                cpassword.classList.add("valid");
+                password.classList.remove("invalid");
+                cpassword.classList.remove("invalid");
+            } else {
+                password.classList.add("invalid");
+                cpassword.classList.add("invalid");
+                password.classList.remove("valid");
+                cpassword.classList.remove("valid");
+            }
+        }
+         function flyAway(button) {
+            const span = button.querySelector("span");
+            const airplane = button.querySelector(".airplane");
+
+            // Apply flying effect
+            airplane.classList.add("fly");
+
+            // Hide button after animation
+            setTimeout(() => {
+                button.classList.add("hide");
+            }, 600);
+        }
+        function showAlert(message, type = "success") {
+            const alertBox = document.getElementById("customAlert");
+            const alertMessage = document.getElementById("alertMessage");
+
+            alertMessage.textContent = message;
+            alertBox.className = "custom-alert " + type;
+            alertBox.style.display = "block";
+
+            setTimeout(() => {
+                alertBox.style.display = "none";
+            }, 3000);
+        }
+
+        function hideAlert() {
+            document.getElementById("customAlert").style.display = "none";
+        }
+
+        function togglePassword(fieldId, toggleIcon) {
+            const inputField = document.getElementById(fieldId);
+            if (inputField.type === "password") {
+                inputField.type = "text";
+                toggleIcon.textContent = "🙉";
+            } else {
+                inputField.type = "password";
+                toggleIcon.textContent = "🙈";
+            }
+        }
+
+        document.getElementById("dataForm").addEventListener("submit", async function(event) {
+            event.preventDefault(); // Prevent form from refreshing the page
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const cpassword = document.getElementById("cpassword").value;
+            const iscustomer = false; // Default value
+
+            if (password !== cpassword) {
+                showAlert("❌ Passwords do not match!", "error");
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:5000/user", { // Change URL if needed
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ name, email, password, iscustomer }) // Convert data to JSON
+                });
+
+                if (response.ok) {
+                    showAlert("✅ Data stored successfully!", "success");
+                    document.getElementById("dataForm").reset();
+                } else {
+                    showAlert("❌ Error storing data!", "error");
+                }
+            } catch (error) {
+                showAlert("⚠️ Connection error!", "error");
+            }
+        });
+    </script> -->
+<!-- 
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url('https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/46f37945885079.584030cfd603d.gif') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0px 0px 10px rgba(255, 0, 0, 0.5);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            color: white;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #ff0000, #ff5757);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #ff5757, #ff0000);
+            transform: scale(1.05);
+        }
+
+        /* Alert Box */
+        .custom-alert {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: #ff5757;
+            color: white;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .close-btn {
+            margin-left: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>✨ Register as Employee ✨</h2>
+        <form id="dataForm">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cpassword">Confirm Password</label>
+                <div class="password-container">
+                    <input type="password" id="cpassword" name="cpassword" placeholder="Re-enter password" required>
+                    <span class="toggle-password" onclick="togglePassword('cpassword', this)">👁️</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="branch">Branch</label>
+                <input type="text" id="branch" name="branch" placeholder="Enter branch name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="position">Position</label>
+                <input type="text" id="position" name="position" placeholder="Enter job position" required>
+            </div>
+
+            <div class="form-group">
+                <label for="salary">Salary</label>
+                <input type="number" id="salary" name="salary" placeholder="Enter salary amount" required>
+            </div>
+
+            <button class="btn" type="submit">Register</button>
+        </form>
+    </div>
+
+    <!-- Custom Alert Box -->
+    <div id="customAlert" class="custom-alert">
+        <span id="alertMessage">This is an alert!</span>
+        <span class="close-btn" onclick="hideAlert()">&times;</span>
+    </div>
+
+    <script>
+        function showAlert(message, type = "success") {
+            const alertBox = document.getElementById("customAlert");
+            const alertMessage = document.getElementById("alertMessage");
+
+            alertMessage.textContent = message;
+            alertBox.className = "custom-alert " + type;
+            alertBox.style.display = "block";
+
+            setTimeout(() => {
+                alertBox.style.display = "none";
+            }, 3000);
+        }
+
+        function hideAlert() {
+            document.getElementById("customAlert").style.display = "none";
+        }
+
+        function togglePassword(fieldId, toggleIcon) {
+            const inputField = document.getElementById(fieldId);
+            if (inputField.type === "password") {
+                inputField.type = "text";
+                toggleIcon.textContent = "🔒";
+            } else {
+                inputField.type = "password";
+                toggleIcon.textContent = "👁️";
+            }
+        }
+        document.getElementById("dataForm").addEventListener("submit", async function (event) {
+    event.preventDefault(); // Prevent default form submission
+
+    const name = document.getElementById("name").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value.trim();
+const cpassword = document.getElementById("cpassword").value.trim();
+const branch = document.getElementById("branch").value.trim();
+const position = document.getElementById("position").value.trim();
+const salary = Number(document.getElementById("salary").value);
+const iscustomer = false; // Assuming employee
+
+if (password !== cpassword) {
+    showAlert("❌ Passwords do not match!", "error");
+    return;
+}
+
+try {
+    showAlert("⏳ Processing...", "info");
+
+    // Send full user & employee data in the first request
+    const userResponse = await fetch("http://localhost:5000/user/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name,
+            email,
+            password,
+            iscustomer,
+            branch,
+            position,
+            salary
+        })
+    });
+
+    if (!userResponse.ok) {
+        const errorMsg = await userResponse.text();
+        showAlert(`❌ Error storing user data: ${errorMsg}`, "error");
+        return;
+    }
+
+    // Extract response
+    const userData = await userResponse.json();
+    showAlert("✅ Employee registered successfully!", "success");
+    console.log("✅ Success:", userData);
+    document.getElementById("dataForm").reset();
+
+} catch (error) {
+    console.error("❌ Error:", error);
+    showAlert("⚠️ Connection error. Check your server!", "error");
+}
+});
+
+
+//         document.getElementById("dataForm").addEventListener("submit", async function (event) {
+//             event.preventDefault();
+
+//             const name = document.getElementById("name").value;
+//             const email = document.getElementById("email").value;
+//             const password = document.getElementById("password").value;
+//             const cpassword = document.getElementById("cpassword").value;
+//             const branch = document.getElementById("branch").value;
+//             const position = document.getElementById("position").value;
+//             const salary = document.getElementById("salary").value;
+//             const iscustomer = false; // Assuming employee, not a customer.
+
+//             if (password !== cpassword) {
+//                 showAlert("❌ Passwords do not match!", "error");
+//                 return;
+//             }
+
+//             try {
+//                 showAlert("⏳ Processing...", "info");
+
+//                 // Store user data in UserModel
+//                 const userResponse = await fetch("http://localhost:5000/user", {
+//                     method: "POST",
+//                     headers: { "Content-Type": "application/json" },
+//                     body: JSON.stringify({ name, email, password, iscustomer })
+                    
+
+//                 });
+                
+
+//                 if (!userResponse.ok) {
+//                     const errorMsg = await userResponse.text();
+//                     showAlert(`❌ Error storing user data: ${errorMsg}`, "error");
+//                     return;
+//                 }
+
+
+                
+//                 var id=fetchUserByEmail(email);
+//                 // const userData = await userResponse.json();
+//                 // console.log("User data received:", userData);
+//                 const userId = id; // Make sure response includes '_id' (MongoDB default)
+
+//                 if (!userId) {
+//                     showAlert("❌ User ID not received!", "error");
+//                     return;
+//                 }
+//                 console.log("Sending Employee Data:", { empId: userId, branch, position, salary });
+
+
+//                 // Store employee details in EmpModel
+//                 const empResponse = await fetch("http://localhost:5000/emp", {
+//                     method: "POST",
+//                     headers: { "Content-Type": "application/json" },
+//                     body: JSON.stringify({ empId: userId, branch, position, salary })
+//                 });
+
+//                 if (!empResponse.ok) {
+//                     const errorMsg = await empResponse.text();
+//                     showAlert(`❌ Error storing employee data: ${errorMsg}`, "error");
+//                     return;
+//                 }
+
+//                 showAlert("✅ Employee registered successfully!", "success");
+//                 console.log("Employee data stored successfully!");
+
+//                 document.getElementById("dataForm").reset();
+//             } catch (error) {
+//                 console.error("❌ Error:", error);
+//                 showAlert("⚠️ Connection error. Check your server!", "error");
+//             }
+//         });
+
+//         async function fetchUserByEmail(email) {
+//     try {
+//         const response = await fetch(`http://localhost:5000/user/user/${email}`, {
+//             method: "POST"
+//         });
+
+//         if (!response.ok) {
+//             throw new Error("User not found or server error");
+//         }
+
+//         const { id } = await response.json();
+//         console.log("User ID:", id);
+//     } catch (error) {
+//         console.error("❌ Error fetching user:", error);
+//     }
+// }
+
+
+// Example usage
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <a href="adduser.html" class="glass-btn">
+        Add employee account
+    </a>
+    <a href="testcode.html" class="glass-btn">
+        Add car details
+    </a>
+
+</body>
+
+<script>
+    document.getElementById("carForm").addEventListener("submit", async function(event) {
+        event.preventDefault();  // Prevent page reload
+
+        const formData = new FormData(this);
+
+        // Convert formData into an object
+        let carData = {
+            brand: formData.get("brand"),
+            model: formData.get("model"),
+            variants: [],
+            fuelTypes: []
+        };
+
+        // Collect all variants
+        document.querySelectorAll("input[name='variant']").forEach(input => {
+            if (input.value.trim() !== "") {
+                carData.variants.push(input.value.trim());
+            }
+        });
+
+        // Collect all fuel types
+        document.querySelectorAll("input[name='fuelType']").forEach(input => {
+            if (input.value.trim() !== "") {
+                carData.fuelTypes.push(input.value.trim());
+            }
+        });
+
+        console.log("Sending Data:", carData); // Debugging
+
+        // Send data to the backend
+        try {
+            const response = await fetch("http://localhost:5000/add-car", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(carData)
+            });
+
+            const result = await response.json();
+            alert(result.message);
+        } catch (error) {
+            alert("Error saving car data");
+        }
+    });
+</script>
+</html>
