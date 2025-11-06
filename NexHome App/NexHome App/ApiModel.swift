@@ -8,7 +8,7 @@
 import SwiftUI
 
 func fetchApi() async -> [Hostel] {
-    let urlString = "http://localhost:5001/hostel"
+    let urlString = "api_key"
     guard let url = URL(string: urlString) else {
         print("Invalid URL")
         return []
